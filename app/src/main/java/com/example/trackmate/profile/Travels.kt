@@ -42,6 +42,7 @@ class TravelAdapter(
         val txtAvgSpeed: TextView = view.findViewById(R.id.txtAvgSpeed)
         val txtDate: TextView = view.findViewById(R.id.txtDate)
         val btnRenavigate: ImageButton = view.findViewById(R.id.btnRenavigate)
+        val btnDelete: ImageButton = view.findViewById(R.id.btnDelete)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TravelViewHolder {
@@ -62,10 +63,7 @@ class TravelAdapter(
             res.getString(R.string.travel_avg_speed, res.getString(R.string.speed_kmh, "%.2f".format(travel.averageSpeed)))
         holder.txtDate.text = res.getString(R.string.travel_date, travel.dateTimeString)
         holder.btnRenavigate.setOnClickListener { onRenavigate(travel) }
-        holder.itemView.setOnLongClickListener {
-            onDelete(travel)
-            true
-        }
+        holder.btnDelete.setOnClickListener { onDelete(travel) }
     }
 
     override fun getItemCount(): Int = travels.size

@@ -126,6 +126,7 @@
     <string name="photo_change">Cambia foto</string>
     <string name="photo_remove">Rimuovi foto</string>
     <string name="photo_removed">Foto rimossa</string>
+    <string name="travel_delete">Elimina viaggio</string>
     <string name="travel_delete_title">Eliminare questo viaggio?</string>
     <string name="travel_delete_message">Tempo, velocità e punti GPS vengono eliminati per sempre.</string>
     <string name="travel_delete_confirm">Elimina</string>

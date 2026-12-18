@@ -24,8 +24,25 @@
         android:textStyle="bold"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toEndOf="@id/imgVehicle"
-        app:layout_constraintEnd_toStartOf="@id/btnRenavigate"
-        android:layout_marginStart="8dp" />
+        app:layout_constraintEnd_toStartOf="@id/btnDelete"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp" />
+
+    <ImageButton
+        android:id="@+id/btnDelete"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/circle_outline_secondary"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/travel_delete"
+        android:padding="8dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_delete_24"
+        app:tint="@color/teal_700"
+        app:layout_constraintTop_toTopOf="@id/btnRenavigate"
+        app:layout_constraintBottom_toBottomOf="@id/btnRenavigate"
+        app:layout_constraintEnd_toStartOf="@id/btnRenavigate" />
 
     <ImageButton
         android:id="@+id/btnRenavigate"
