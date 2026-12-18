@@ -43,12 +43,14 @@ import com.example.trackmate.api.PlanRequest
 import com.example.trackmate.api.PlannedRoute
 import com.example.trackmate.api.PlannedTrackFile
 import com.example.trackmate.map.AnimatedMyLocationOverlay
-import com.example.trackmate.map.DEFAULT_MAP_CENTER
 import com.example.trackmate.map.MapCredit
+import com.example.trackmate.map.WORLD_MAP_CENTER
+import com.example.trackmate.map.WORLD_MAP_ZOOM
 import com.example.trackmate.map.applyPrimaryLocationIcons
 import com.example.trackmate.map.createLetterMarkerIcon
 import com.example.trackmate.map.getSavedMapStyle
 import com.example.trackmate.map.setupMapControls
+import com.example.trackmate.map.showOneWorld
 import com.example.trackmate.map.tileSourceFor
 import com.example.trackmate.navigate.showTrackNameDialog
 import com.example.trackmate.util.locationGranted
@@ -94,7 +96,6 @@ import java.util.Locale
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-private const val DEFAULT_ZOOM = 13.0
 private const val MY_LOCATION_ZOOM = 14.0
 private const val MY_LOCATION_BUTTON_ZOOM = 16.0
 private const val SEARCH_MIN_CHARS = 3
@@ -139,7 +140,7 @@ class TrackPlanner : Fragment() {
     private var planCall: Call<ResponseBody>? = null
     private var planning = false
     private var mapCenter: GeoPoint? = null
-    private var mapZoom = DEFAULT_ZOOM
+    private var mapZoom = WORLD_MAP_ZOOM
     private var mapOrientation = 0f
     private var askedForLocation = false
     // #endregion
@@ -235,9 +236,10 @@ class TrackPlanner : Fragment() {
     private fun setupMap(view: View) {
         val context = requireContext()
         mapView.setTileSource(tileSourceFor(context, getSavedMapStyle(context)))
+        showOneWorld(mapView)
         mapView.setMultiTouchControls(true)
         mapView.controller.setZoom(mapZoom)
-        mapView.controller.setCenter(mapCenter ?: DEFAULT_MAP_CENTER)
+        mapView.controller.setCenter(mapCenter ?: WORLD_MAP_CENTER)
         mapView.mapOrientation = mapOrientation
 
         // bottom of the overlays so markers get taps first
@@ -333,7 +335,7 @@ class TrackPlanner : Fragment() {
             .getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
             .addOnSuccessListener { location ->
                 if (location == null || view == null || rows.first().point != null) return@addOnSuccessListener
-                showAboveSheet(GeoPoint(location.latitude, location.longitude), MY_LOCATION_ZOOM, animate = false)
+                showAboveSheet(GeoPoint(location.latitude, location.longitude), MY_LOCATION_ZOOM, animate = true)
                 setPoint(rows.first(), PlanPoint(location.latitude, location.longitude, getString(R.string.plan_my_location)))
                 if (activeRow === rows.first()) activeRow = firstEmptyRow() ?: rows.first()
             }

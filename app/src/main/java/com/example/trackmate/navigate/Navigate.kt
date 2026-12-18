@@ -27,17 +27,18 @@ import com.example.trackmate.api.NewTravelRequest
 import com.example.trackmate.api.QuestService
 import com.example.trackmate.api.QuestType
 import com.example.trackmate.map.AnimatedMyLocationOverlay
-import com.example.trackmate.map.DEFAULT_MAP_CENTER
-import com.example.trackmate.map.DEFAULT_MAP_ZOOM
 import com.example.trackmate.map.DRAG_RESUME_FOLLOW_TIME
 import com.example.trackmate.map.MapCompassController
 import com.example.trackmate.map.MapCredit
 import com.example.trackmate.map.MapMotionAnimator
 import com.example.trackmate.map.TRACKING_ZOOM_LEVEL
+import com.example.trackmate.map.WORLD_MAP_CENTER
+import com.example.trackmate.map.WORLD_MAP_ZOOM
 import com.example.trackmate.map.applyPrimaryLocationIcons
 import com.example.trackmate.map.computeOffset
 import com.example.trackmate.map.getSavedMapStyle
 import com.example.trackmate.map.setupMapControls
+import com.example.trackmate.map.showOneWorld
 import com.example.trackmate.map.tileSourceFor
 import com.example.trackmate.track.MAX_PLAUSIBLE_SPEED_MPS
 import com.example.trackmate.track.TrackNavigationService
@@ -266,9 +267,10 @@ class Navigate : Fragment() {
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireContext())
         val mapStyle = getSavedMapStyle(requireContext())
         mapView.setTileSource(tileSourceFor(requireContext(), mapStyle))
+        showOneWorld(mapView)
         mapView.setMultiTouchControls(true)
-        mapView.controller.setZoom(DEFAULT_MAP_ZOOM)
-        mapView.controller.setCenter(DEFAULT_MAP_CENTER)
+        mapView.controller.setZoom(WORLD_MAP_ZOOM)
+        mapView.controller.setCenter(WORLD_MAP_CENTER)
 
         MapCredit(this, view.findViewById(R.id.mapCredit), mapView)
 

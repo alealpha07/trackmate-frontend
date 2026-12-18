@@ -26,19 +26,20 @@ import com.example.trackmate.api.TrackInstructions
 import com.example.trackmate.api.TrackService
 import com.example.trackmate.api.TravelStatistics
 import com.example.trackmate.map.AnimatedMyLocationOverlay
-import com.example.trackmate.map.DEFAULT_MAP_CENTER
-import com.example.trackmate.map.DEFAULT_MAP_ZOOM
 import com.example.trackmate.map.DRAG_RESUME_FOLLOW_TIME
 import com.example.trackmate.map.FollowZoom
 import com.example.trackmate.map.MapCompassController
 import com.example.trackmate.map.MapCredit
 import com.example.trackmate.map.MapMotionAnimator
+import com.example.trackmate.map.WORLD_MAP_CENTER
+import com.example.trackmate.map.WORLD_MAP_ZOOM
 import com.example.trackmate.map.applyPrimaryLocationIcons
 import com.example.trackmate.map.computeOffset
 import com.example.trackmate.map.createLetterMarkerIcon
 import com.example.trackmate.map.followLookAhead
 import com.example.trackmate.map.getSavedMapStyle
 import com.example.trackmate.map.setupMapControls
+import com.example.trackmate.map.showOneWorld
 import com.example.trackmate.map.tileSourceFor
 import com.example.trackmate.navigate.RideStatsCard
 import com.example.trackmate.util.Vehicle
@@ -342,9 +343,10 @@ class TrackNavigation : Fragment() {
         mapView.setDestroyMode(false)
         val mapStyle = getSavedMapStyle(requireContext())
         mapView.setTileSource(tileSourceFor(requireContext(), mapStyle))
+        showOneWorld(mapView)
         mapView.setMultiTouchControls(true)
-        mapView.controller.setZoom(DEFAULT_MAP_ZOOM)
-        mapView.controller.setCenter(DEFAULT_MAP_CENTER)
+        mapView.controller.setZoom(WORLD_MAP_ZOOM)
+        mapView.controller.setCenter(WORLD_MAP_CENTER)
         followZoom = FollowZoom(mapView)
 
         MapCredit(this, view.findViewById(R.id.mapCredit), mapView)

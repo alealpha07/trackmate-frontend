@@ -12,11 +12,13 @@ import org.osmdroid.views.CustomZoomButtonsController
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.mylocation.MyLocationNewOverlay
 import kotlin.math.abs
+import kotlin.math.log2
+import kotlin.math.max
 import kotlin.math.pow
 
-const val DEFAULT_MAP_ZOOM = 16.0
-// shown until the location is known, instead of 0,0 in the sea
-val DEFAULT_MAP_CENTER = GeoPoint(44.8015, 10.3279) // Parma
+// shown until the location is known; showOneWorld raises the zoom until the world fills the map
+val WORLD_MAP_CENTER = GeoPoint(20.0, 0.0)
+const val WORLD_MAP_ZOOM = 0.0
 const val TRACKING_ZOOM_LEVEL = 18.5
 const val FAST_TRACKING_ZOOM_LEVEL = 16.0
 const val DRAG_RESUME_FOLLOW_TIME: Long = 5000
@@ -24,6 +26,21 @@ const val DRAG_RESUME_FOLLOW_TIME: Long = 5000
 const val FOLLOW_ZOOM_SLOW_KMH = 20f
 const val FOLLOW_ZOOM_FAST_KMH = 110f
 const val FOLLOW_LOOK_AHEAD_METERS = 30.0
+
+// the lowest zoom is where one world fills the map, so it never shows twice side by side
+fun showOneWorld(mapView: MapView) {
+    val tileSystem = MapView.getTileSystem()
+    mapView.isHorizontalMapRepetitionEnabled = false
+    mapView.isVerticalMapRepetitionEnabled = false
+    mapView.setScrollableAreaLimitLatitude(tileSystem.maxLatitude, tileSystem.minLatitude, 0)
+    mapView.setScrollableAreaLimitLongitude(tileSystem.minLongitude, tileSystem.maxLongitude, 0)
+    mapView.addOnFirstLayoutListener { _, _, _, _, _ ->
+        val tileSize = mapView.tileProvider.tileSource.tileSizePixels.toDouble()
+        val minZoom = log2(max(mapView.width, mapView.height) / tileSize).coerceAtLeast(0.0)
+        mapView.minZoomLevel = minZoom
+        if (mapView.zoomLevelDouble < minZoom) mapView.controller.setZoom(minZoom)
+    }
+}
 
 fun interpolateHeading(from: Float, to: Float, t: Float): Float {
     val diff = ((to - from + 540f) % 360f) - 180f
