@@ -19,6 +19,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.doOnNextLayout
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -66,7 +67,7 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 import kotlin.math.roundToInt
 
-class LeaderboardAdapter :
+class LeaderboardAdapter(private val onClick: (LeaderboardItem) -> Unit) :
     ListAdapter<LeaderboardItem, LeaderboardAdapter.ViewHolder>(DiffCallback) {
 
     object DiffCallback : DiffUtil.ItemCallback<LeaderboardItem>() {
@@ -92,6 +93,7 @@ class LeaderboardAdapter :
         val item = getItem(position)
         holder.usernameText.text = item.name
         holder.timeText.text = formatTime(item.time)
+        holder.itemView.setOnClickListener { onClick(item) }
         (holder.userImage.context as? MainActivity)?.let { activity ->
             holder.userImage.loadProfileImage(item.userId, activity)
         }
@@ -138,7 +140,9 @@ class TravelGraph : Fragment() {
         authApi = (requireActivity() as MainActivity).authService
         leaderboardRecycler = binding.leaderboardRecycler
         leaderboardRecycler.layoutManager = LinearLayoutManager(requireContext())
-        leaderboardAdapter = LeaderboardAdapter()
+        leaderboardAdapter = LeaderboardAdapter { item ->
+            findNavController().navigate(TravelGraphDirections.actionTravelGraphToUserProfile(item.userId))
+        }
         leaderboardRecycler.adapter = leaderboardAdapter
         initSpeedMapView()
 

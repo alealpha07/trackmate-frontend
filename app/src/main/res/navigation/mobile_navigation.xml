@@ -165,6 +165,9 @@
         android:name="com.example.trackmate.track.TravelGraph"
         android:label="@string/nav_track_details"
         tools:layout="@layout/fragment_travel_graph">
+        <action
+            android:id="@+id/action_travelGraph_to_userProfile"
+            app:destination="@id/userProfile" />
         <argument
             android:name="trackId"
             android:defaultValue="-1"
