@@ -18,6 +18,7 @@ import com.example.trackmate.api.PostService
 import com.example.trackmate.api.TrackItem
 import com.example.trackmate.api.TrackService
 import com.example.trackmate.util.ImageUtils
+import com.example.trackmate.util.bindPageDots
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -52,6 +53,7 @@ class ImagePagerAdapter(private val images: List<Uri>) :
 
 class CreatePost : Fragment() {
     private lateinit var viewPager: ViewPager2
+    private lateinit var imageDots: LinearLayout
     private lateinit var btnPickImages: Button
     private lateinit var editTitle: EditText
     private lateinit var editDescription: EditText
@@ -69,6 +71,7 @@ class CreatePost : Fragment() {
                 selectedImages.clear()
                 selectedImages.addAll(uris)
                 viewPager.adapter = ImagePagerAdapter(selectedImages)
+                imageDots.bindPageDots(viewPager, selectedImages.size)
             }
         }
 
@@ -78,6 +81,7 @@ class CreatePost : Fragment() {
         val view = inflater.inflate(R.layout.fragment_create_post, container, false)
 
         viewPager = view.findViewById(R.id.viewPagerImages)
+        imageDots = view.findViewById(R.id.imageDots)
         btnPickImages = view.findViewById(R.id.btnPickImages)
         editTitle = view.findViewById(R.id.editTitle)
         editDescription = view.findViewById(R.id.editDescription)
@@ -87,6 +91,7 @@ class CreatePost : Fragment() {
         trackApi = (requireActivity() as MainActivity).trackService
 
         viewPager.adapter = ImagePagerAdapter(selectedImages)
+        imageDots.bindPageDots(viewPager, selectedImages.size)
 
         btnPickImages.setOnClickListener {
             imagePicker.launch("image/*")

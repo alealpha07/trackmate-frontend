@@ -19,6 +19,7 @@ import com.example.trackmate.MainActivity
 import com.example.trackmate.R
 import com.example.trackmate.api.PostItem
 import com.example.trackmate.api.PostLikeSaveRequest
+import com.example.trackmate.util.bindPageDots
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -144,6 +145,7 @@ fun configurePostView(
         }
     }
 
+    view.findViewById<LinearLayout>(R.id.dots_indicator).bindPageDots(view.findViewById(R.id.image_carousel), 0)
     apiCallCoroutine.launch {
         try {
             val postImages = mutableListOf<Bitmap>()
@@ -158,7 +160,9 @@ fun configurePostView(
             }
             withContext(Dispatchers.Main) {
                 val carouselAdapter = PostImagesAdapter(postImages)
-                view.findViewById<ViewPager2>(R.id.image_carousel).adapter = carouselAdapter
+                val pager = view.findViewById<ViewPager2>(R.id.image_carousel)
+                pager.adapter = carouselAdapter
+                view.findViewById<LinearLayout>(R.id.dots_indicator).bindPageDots(pager, postImages.size)
             }
         } catch (e: Exception) {
             Log.d("API-ERROR", e.stackTraceToString())
