@@ -120,4 +120,26 @@ class PlanLogicTest {
         assertThrows(PlanError::class.java) { runBlocking { readPlanMessages(source, adapter) {} } }
 
     private fun lines(vararg lines: String) = Buffer().writeUtf8(lines.joinToString("\n") + "\n")
+
+    @Test
+    fun filtersPerVehicleAndPolicy() {
+        val states = linkedMapOf("cyclewaysOnly" to true, "avoidLts4" to false, "avoidUnpaved" to true)
+        assertEquals(states, planFilters("bicycle", "safest", states))
+        assertEquals(mapOf("avoidUnpaved" to true), planFilters("bicycle", "shortest", states))
+        assertEquals(mapOf("avoidUnpaved" to true), planFilters("foot", "safest", states))
+        assertEquals(mapOf("avoidUnpaved" to true), planFilters("foot", "shortest", states))
+    }
+
+    @Test
+    fun darkAfterSunsetAtTheStart() {
+        val parma = 44.78 to 9.85
+        // 21 December: sunset in Parma about 15:45 UTC, sunrise about 7:00 UTC
+        assertTrue(isDark(parma.first, parma.second, java.time.Instant.parse("2026-12-21T20:00:00Z").toEpochMilli()))
+        assertTrue(isDark(parma.first, parma.second, java.time.Instant.parse("2026-12-21T05:00:00Z").toEpochMilli()))
+        assertTrue(!isDark(parma.first, parma.second, java.time.Instant.parse("2026-12-21T11:00:00Z").toEpochMilli()))
+        // same instant, daytime on the other side of the world
+        assertTrue(!isDark(-33.86, 151.21, java.time.Instant.parse("2026-12-21T20:00:00Z").toEpochMilli()))
+        // summer: still light at 18:30 UTC in Parma
+        assertTrue(!isDark(parma.first, parma.second, java.time.Instant.parse("2026-06-21T18:30:00Z").toEpochMilli()))
+    }
 }

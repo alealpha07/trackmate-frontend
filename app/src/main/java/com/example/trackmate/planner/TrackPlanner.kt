@@ -128,8 +128,12 @@ class TrackPlanner : Fragment() {
     private val rows = mutableListOf<Row>()
     private var activeRow: Row? = null // the row a map tap fills
     private var policy = "safest"
-    // changing it clears the route
+    // changing it clears the route; the last one planned with is restored in onCreate
     private var vehicle = Vehicle.BICYCLE
+    // follows the sun at the start until the user sets it
+    private var night = false
+    private var nightTouched = false
+    private var settingNight = false
     // only the detour cap is on by default
     private val filterStates = linkedMapOf("cyclewaysOnly" to false, "avoidLts4" to false, "avoidUnpaved" to false)
     private var maxDetourIndex = MAX_DETOUR_STOPS.indexOf(25)
@@ -156,6 +160,11 @@ class TrackPlanner : Fragment() {
     private lateinit var txtPointsHint: TextView
     private lateinit var policyGroup: MaterialButtonToggleGroup
     private lateinit var safetyGroup: View
+    private lateinit var cbCyclewaysOnly: View
+    private lateinit var cbAvoidLts4: View
+    private lateinit var cbNight: MaterialCheckBox
+    private lateinit var btnSafest: View
+    private lateinit var btnShortest: View
     private lateinit var btnPlan: MaterialButton
     private lateinit var txtStatus: TextView
     private lateinit var result: View
@@ -182,6 +191,11 @@ class TrackPlanner : Fragment() {
             }
         }
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        Vehicle.lastPlanned(requireContext())?.let { vehicle = it }
+    }
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         val view = inflater.inflate(R.layout.fragment_track_planner, container, false)
         mapView = view.findViewById(R.id.mapView)
@@ -193,6 +207,11 @@ class TrackPlanner : Fragment() {
         txtPointsHint = view.findViewById(R.id.txtPointsHint)
         policyGroup = view.findViewById(R.id.policyGroup)
         safetyGroup = view.findViewById(R.id.safetyGroup)
+        cbCyclewaysOnly = view.findViewById(R.id.cbCyclewaysOnly)
+        cbAvoidLts4 = view.findViewById(R.id.cbAvoidLts4)
+        cbNight = view.findViewById(R.id.cbNight)
+        btnSafest = view.findViewById(R.id.btnSafest)
+        btnShortest = view.findViewById(R.id.btnShortest)
         btnPlan = view.findViewById(R.id.btnPlan)
         txtStatus = view.findViewById(R.id.txtStatus)
         result = view.findViewById(R.id.result)
@@ -472,6 +491,7 @@ class TrackPlanner : Fragment() {
             vehicleInput.setOnItemClickListener { _, _, position, _ ->
                 if (vehicles[position] == vehicle) return@setOnItemClickListener
                 vehicle = vehicles[position]
+                Vehicle.saveLastPlanned(requireContext(), vehicle)
                 updateFilterGroups()
                 routeChanged()
             }
@@ -509,6 +529,13 @@ class TrackPlanner : Fragment() {
                 }
             }
         }
+        cbNight.isChecked = night
+        cbNight.setOnCheckedChangeListener { _, checked ->
+            night = checked
+            if (settingNight) return@setOnCheckedChangeListener
+            nightTouched = true
+            routeChanged()
+        }
         val txtMaxDetour = view.findViewById<TextView>(R.id.txtMaxDetour)
         txtMaxDetour.text = maxDetourText()
         view.findViewById<Slider>(R.id.sliderMaxDetour).apply {
@@ -526,11 +553,27 @@ class TrackPlanner : Fragment() {
         MAX_DETOUR_STOPS[maxDetourIndex]?.let { getString(R.string.plan_percent, it) } ?: getString(R.string.plan_no_limit)
 
     private fun updateFilterGroups() {
+        val foot = vehicle == Vehicle.FOOT
         safetyGroup.isVisible = policy == "safest"
+        cbCyclewaysOnly.isVisible = !foot
+        cbAvoidLts4.isVisible = !foot
+        cbNight.isVisible = foot
+        btnSafest.tooltipText = getString(if (foot) R.string.plan_safest_hint_foot else R.string.plan_safest_hint)
+        btnShortest.tooltipText = getString(if (foot) R.string.plan_shortest_hint_foot else R.string.plan_shortest_hint)
+        presetNight()
     }
 
-    private fun selectedFilters(): Map<String, Boolean> =
-        filterStates.filterKeys { it == "avoidUnpaved" || policy == "safest" }
+    private fun presetNight() {
+        val start = rows.firstOrNull()?.point
+        if (nightTouched || start == null) return
+        settingNight = true
+        cbNight.isChecked = isDark(start.lat, start.lng, System.currentTimeMillis())
+        settingNight = false
+    }
+
+    private fun selectedFilters(): Map<String, Boolean> = planFilters(vehicle.vehicleClass, policy, filterStates)
+
+    private fun sendsNight() = vehicle == Vehicle.FOOT && policy == "safest"
     // #endregion
 
     // #region rows
@@ -643,6 +686,7 @@ class TrackPlanner : Fragment() {
 
     // #region planning
     private fun routeChanged() {
+        presetNight()
         cancelPlanning()
         clearRoute()
         showStatus("")
@@ -743,7 +787,8 @@ class TrackPlanner : Fragment() {
             vehicle = vehicle.id,
             policy = policy,
             filters = selectedFilters(),
-            maxDetour = if (policy == "safest") MAX_DETOUR_STOPS[maxDetourIndex] else null
+            maxDetour = if (policy == "safest") MAX_DETOUR_STOPS[maxDetourIndex] else null,
+            night = if (sendsNight()) night else null
         )
         val call = routeService.plan(request)
         planCall = call

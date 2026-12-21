@@ -28,6 +28,8 @@
     <string name="plan_safest_hint">Rischio di infortunio più basso: preferisce piste ciclabili, corsie ciclabili e strade tranquille, anche se più lunghe</string>
     <string name="plan_shortest">Più breve</string>
     <string name="plan_shortest_hint">Distanza più breve sulle strade aperte alle bici</string>
+    <string name="plan_safest_hint_foot">Rischio di infortunio più basso: preferisce zone pedonali, sentieri, marciapiedi lungo strade lente e attraversamenti più sicuri, anche se più lunghi</string>
+    <string name="plan_shortest_hint_foot">Distanza più breve sulle vie aperte ai pedoni</string>
     <string name="plan_safety_filters">Sicurezza</string>
     <string name="plan_preferences">Preferenze</string>
     <string name="plan_cycleways_only">Solo ciclabili</string>
@@ -36,6 +38,8 @@
     <string name="plan_cycleways_only_hint">Piste ciclabili, corsie ciclabili e strade ciclabili. Altre strade solo dove nessuna ciclabile collega, il meno possibile</string>
     <string name="plan_avoid_unpaved_hint">Resta su asfalto, cemento o pavé. Ghiaia, sterrato ed erba solo dove nulla di asfaltato collega, il meno possibile. Sentieri e carrarecce senza superficie mappata contano come ghiaia</string>
     <string name="plan_avoid_lts4_hint">Strade al livello più alto di stress da traffico (traffico veloce o a più corsie senza una corsia ciclabile separata) solo dove nient\'altro collega, il meno possibile</string>
+    <string name="plan_night">Notte: preferisci strade illuminate</string>
+    <string name="plan_night_hint">Strade e sentieri non illuminati contano come circa il doppio più rischiosi. Si attiva da sola dopo il tramonto alla partenza</string>
     <string name="plan_max_detour">Lunghezza extra max.</string>
     <string name="plan_max_detour_hint">Quanto può essere più lungo il percorso più sicuro rispetto al più breve. I filtri vengono rispettati finché ci stanno</string>
     <string name="plan_no_limit">Nessun limite</string>

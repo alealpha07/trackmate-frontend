@@ -51,6 +51,7 @@ enum class Vehicle(
         private const val PREFS_NAME = "vehicle_prefs"
         private const val KEY_LAST_USED = "last_used"
         private const val KEY_PROFILE = "profile"
+        private const val KEY_LAST_PLANNED = "last_planned"
 
         fun fromId(id: String?): Vehicle? = entries.firstOrNull { it.id == id }
 
@@ -60,6 +61,12 @@ enum class Vehicle(
 
         fun saveLastUsed(context: Context, vehicle: Vehicle) {
             prefs(context).edit().putString(KEY_LAST_USED, vehicle.id).apply()
+        }
+
+        fun lastPlanned(context: Context): Vehicle? = fromId(prefs(context).getString(KEY_LAST_PLANNED, null))
+
+        fun saveLastPlanned(context: Context, vehicle: Vehicle) {
+            prefs(context).edit().putString(KEY_LAST_PLANNED, vehicle.id).apply()
         }
 
         // kept on the device so a recording can be saved offline

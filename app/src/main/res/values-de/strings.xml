@@ -28,6 +28,8 @@
     <string name="plan_safest_hint">Geringstes Verletzungsrisiko: bevorzugt Radwege, Radfahrstreifen und ruhige Straßen, auch wenn sie länger sind</string>
     <string name="plan_shortest">Am kürzesten</string>
     <string name="plan_shortest_hint">Kürzeste Strecke auf Straßen, die für Fahrräder offen sind</string>
+    <string name="plan_safest_hint_foot">Geringstes Verletzungsrisiko: bevorzugt Fußgängerzonen, Fußwege, Gehwege an langsamen Straßen und sicherere Übergänge, auch wenn sie länger sind</string>
+    <string name="plan_shortest_hint_foot">Kürzeste Strecke auf Wegen, die für Fußgänger offen sind</string>
     <string name="plan_safety_filters">Sicherheit</string>
     <string name="plan_preferences">Vorlieben</string>
     <string name="plan_cycleways_only">Nur Radwege</string>
@@ -36,6 +38,8 @@
     <string name="plan_cycleways_only_hint">Radwege, Radfahrstreifen und Fahrradstraßen. Andere Straßen nur, wo kein Radweg verbindet, so wenig wie möglich</string>
     <string name="plan_avoid_unpaved_hint">Bleibt auf Asphalt, Beton oder Pflaster. Schotter, Erde und Gras nur, wo nichts Befestigtes verbindet, so wenig wie möglich. Wege ohne erfasste Oberfläche zählen als Schotter</string>
     <string name="plan_avoid_lts4_hint">Straßen mit der höchsten Verkehrsstressstufe (schneller oder mehrspuriger Verkehr ohne getrennten Radweg) nur, wo nichts anderes verbindet, so wenig wie möglich</string>
+    <string name="plan_night">Nachts: beleuchtete Wege bevorzugen</string>
+    <string name="plan_night_hint">Unbeleuchtete Straßen und Wege zählen als etwa doppelt so riskant. Schaltet sich nach Sonnenuntergang am Start von selbst ein</string>
     <string name="plan_max_detour">Max. Mehrlänge</string>
     <string name="plan_max_detour_hint">Wie viel länger die sicherste Route als die kürzeste sein darf. Die Filter werden eingehalten, soweit sie passen</string>
     <string name="plan_no_limit">Keine Grenze</string>

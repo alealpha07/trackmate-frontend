@@ -11,6 +11,10 @@ import java.text.DecimalFormatSymbols
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.asin
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlin.math.asin
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.pow
@@ -100,4 +104,28 @@ suspend fun readPlanMessages(
         message.progress?.let { if (it.total > 0) onProgress(it) }
     }
     return route ?: throw PlanError("")
+}
+
+// the filters each vehicle has on the server; the unpaved one applies to both policies
+fun planFilters(vehicleClass: String, policy: String, states: Map<String, Boolean>): Map<String, Boolean> {
+    val offered = if (vehicleClass == "foot") setOf("avoidUnpaved") else states.keys
+    return states.filterKeys { it in offered && (it == "avoidUnpaved" || policy == "safest") }
+}
+
+private const val RAD = Math.PI / 180
+// the sun's upper edge at the horizon, with refraction
+private const val SUNSET_ALTITUDE = -0.833 * RAD
+
+// sun position from the astronomical almanac approximations (as in suncalc), good to a few minutes
+fun isDark(lat: Double, lng: Double, timeMillis: Long): Boolean {
+    val days = timeMillis / 86_400_000.0 - 10_957.5
+    val anomaly = (357.5291 + 0.98560028 * days) * RAD
+    val center = (1.9148 * sin(anomaly) + 0.02 * sin(2 * anomaly) + 0.0003 * sin(3 * anomaly)) * RAD
+    val longitude = anomaly + center + 102.9372 * RAD + Math.PI
+    val obliquity = 23.4397 * RAD
+    val declination = asin(sin(obliquity) * sin(longitude))
+    val ascension = atan2(sin(longitude) * cos(obliquity), cos(longitude))
+    val hourAngle = (280.16 + 360.9856235 * days) * RAD + lng * RAD - ascension
+    val altitude = asin(sin(lat * RAD) * sin(declination) + cos(lat * RAD) * cos(declination) * cos(hourAngle))
+    return altitude < SUNSET_ALTITUDE
 }

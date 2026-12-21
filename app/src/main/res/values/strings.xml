@@ -30,6 +30,8 @@
     <string name="plan_safest_hint">Lowest injury risk: prefers cycle tracks, bike paths and quiet streets, even if longer</string>
     <string name="plan_shortest">Shortest</string>
     <string name="plan_shortest_hint">Shortest distance on roads open to bikes</string>
+    <string name="plan_safest_hint_foot">Lowest injury risk: prefers pedestrian zones, footpaths, sidewalks along slow streets and safer crossings, even if longer</string>
+    <string name="plan_shortest_hint_foot">Shortest distance on ways open to pedestrians</string>
     <string name="plan_safety_filters">Safety</string>
     <string name="plan_preferences">Preferences</string>
     <string name="plan_cycleways_only">Cycleways only</string>
@@ -38,6 +40,8 @@
     <string name="plan_cycleways_only_hint">Cycleways, cycle tracks, bike lanes and bike streets. Other roads only where none connects, as little as possible</string>
     <string name="plan_avoid_unpaved_hint">Stays on asphalt, concrete or paving stones. Gravel, dirt and grass only where nothing paved connects, as little as possible. Tracks and paths with no mapped surface count as gravel</string>
     <string name="plan_avoid_lts4_hint">Roads at the highest level of traffic stress (fast or multi-lane traffic without a separated bike lane) only where nothing else connects, as little as possible</string>
+    <string name="plan_night">Night: prefer lit streets</string>
+    <string name="plan_night_hint">Unlit streets and paths count as about twice as risky. Turns itself on after sunset at the start</string>
     <string name="plan_max_detour">Max. extra length</string>
     <string name="plan_max_detour_hint">How much longer the safest route may be than the shortest one. The filters are kept as far as they fit</string>
     <string name="plan_no_limit">No limit</string>

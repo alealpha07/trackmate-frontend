@@ -21,7 +21,9 @@ data class PlanRequest(
     val policy: String,
     val filters: Map<String, Boolean>,
     // percent, null for no limit
-    val maxDetour: Int? = null
+    val maxDetour: Int? = null,
+    // on foot only: unlit ways weigh more
+    val night: Boolean? = null
 )
 
 // meters and seconds
