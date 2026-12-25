@@ -19,3 +19,16 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# R8 only strips Log calls: no renaming or shrinking, Moshi and Retrofit use reflection
+-dontobfuscate
+-dontshrink
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,Exceptions
+-keep class kotlin.Metadata { *; }
+-assumenosideeffects class android.util.Log {
+    public static int v(...) return 0;
+    public static int d(...) return 0;
+    public static int i(...) return 0;
+    public static int w(...) return 0;
+    public static int e(...) return 0;
+}

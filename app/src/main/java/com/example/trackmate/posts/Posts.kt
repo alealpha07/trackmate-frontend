@@ -113,7 +113,10 @@ fun configurePostView(
     fun updateLikeState() {
         val likeResource =
             if (postLiked) R.drawable.baseline_thumb_up_alt_24 else R.drawable.baseline_thumb_up_off_alt_24
-        view.findViewById<ImageButton>(R.id.like_button).setBackgroundResource(likeResource)
+        view.findViewById<ImageButton>(R.id.like_button).apply {
+            setBackgroundResource(likeResource)
+            contentDescription = context.getString(if (postLiked) R.string.post_unlike else R.string.post_like)
+        }
         view.findViewById<TextView>(R.id.like_count).text =
             view.resources.getQuantityString(R.plurals.post_likes, postLikeCount, postLikeCount)
     }
@@ -121,7 +124,10 @@ fun configurePostView(
     fun updateSaveState() {
         val saveResource =
             if (postSaved) R.drawable.baseline_bookmark_24 else R.drawable.baseline_bookmark_border_24
-        view.findViewById<ImageButton>(R.id.save_button).setBackgroundResource(saveResource)
+        view.findViewById<ImageButton>(R.id.save_button).apply {
+            setBackgroundResource(saveResource)
+            contentDescription = context.getString(if (postSaved) R.string.post_unsave else R.string.post_save)
+        }
     }
 
     updateLikeState()

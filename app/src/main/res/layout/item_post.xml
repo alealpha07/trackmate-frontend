@@ -50,6 +50,7 @@
 
     <ImageButton
         android:id="@+id/like_button"
+        android:contentDescription="@string/post_like"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
@@ -60,6 +61,7 @@
 
     <ImageButton
         android:id="@+id/navigate_button"
+        android:contentDescription="@string/post_navigate"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
@@ -83,6 +85,7 @@
 
     <ImageButton
         android:id="@+id/save_button"
+        android:contentDescription="@string/post_save"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@android:color/transparent"

@@ -71,7 +71,7 @@
     <string name="credits_map_body">Tile della mappa © Stadia Maps (https://stadiamaps.com). Stile della mappa © OpenMapTiles (https://openmaptiles.org). Dati della mappa © contributori di OpenStreetMap, disponibili con licenza Open Database License: https://www.openstreetmap.org/copyright</string>
     <string name="credits_map_error">Hai trovato un errore sulla mappa? Segnalalo a OpenStreetMap: https://www.openstreetmap.org/fixthemap</string>
     <string name="credits_routing">Percorsi, indicazioni e ricerca</string>
-    <string name="credits_routing_body">I percorsi sono pianificati sui dati di OpenStreetMap letti tramite l\'API Overpass (https://overpass-api.de), gestita da FOSSGIS e.V. Le indicazioni passo passo arrivano da Valhalla (https://github.com/valhalla/valhalla) sul server di FOSSGIS. La ricerca dei luoghi usa Stadia Maps e Photon di komoot (https://photon.komoot.io).</string>
+    <string name="credits_routing_body">I percorsi sono pianificati sui dati di OpenStreetMap letti tramite l\'API Overpass (https://overpass-api.de), gestita da NextGIS OÜ o da FOSSGIS e.V. Le indicazioni passo passo arrivano da Valhalla (https://github.com/valhalla/valhalla) sul server di FOSSGIS. La ricerca dei luoghi usa Stadia Maps e Photon di komoot (https://photon.komoot.io).</string>
     <string name="credits_elevation">Altimetria</string>
     <string name="credits_contact">Contatti</string>
     <string name="credits_contact_body">Domande o problemi con TrackMate: alealphatv@gmail.com</string>
@@ -137,11 +137,11 @@
     <string name="travel_deleted">Viaggio eliminato</string>
     <string name="track_unavailable">Questo percorso non è disponibile: è privato.</string>
     <string name="location_rationale_title">Accesso alla posizione</string>
-    <string name="location_rationale_message">TrackMate usa la tua posizione per mostrarti sulla mappa, registrare i tuoi percorsi e guidarti lungo di essi. La posizione viene registrata solo mentre è visibile la notifica di registrazione o navigazione, e salvata solo quando salvi un percorso o un viaggio.</string>
+    <string name="location_rationale_message">TrackMate usa la tua posizione per mostrarti sulla mappa, registrare i tuoi percorsi e guidarti lungo di essi. La posizione viene registrata solo mentre è visibile la notifica di registrazione o navigazione, per questo TrackMate chiede anche di mostrare notifiche. Una registrazione viene salvata solo se la salvi. Una navigazione che porti a termine viene salvata automaticamente come viaggio, che puoi eliminare.</string>
     <string name="location_rationale_continue">Continua</string>
     <string name="location_denied">Permesso di posizione negato</string>
     <string name="credits_licences">Licenze open source</string>
-    <string name="credits_licences_body">TrackMate usa queste librerie open source con licenza Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0):\nosmdroid\nMPAndroidChart\nRetrofit, OkHttp e Moshi\nKotlin e kotlinx.coroutines\nAndroidX e Jetpack Media3\nMaterial Components for Android\nMaterial icons</string>
+    <string name="credits_licences_body">TrackMate usa queste librerie open source con licenza Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0):\nosmdroid\nMPAndroidChart\nRetrofit, OkHttp e Moshi\nKotlin e kotlinx.coroutines\nAndroidX e Jetpack Media3\nMaterial Components for Android\nMaterial icons\n\nLa posizione viene letta tramite il servizio di localizzazione di Google Play services, secondo l\'informativa sulla privacy di Google (https://policies.google.com/privacy).</string>
     <string name="settings_title">Impostazioni</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_language">Lingua</string>
@@ -193,6 +193,11 @@
     </plurals>
     <string name="post_picture">Foto del post</string>
     <string name="post_share">Condividi il post</string>
+    <string name="post_like">Metti mi piace</string>
+    <string name="post_unlike">Togli mi piace</string>
+    <string name="post_save">Salva il post</string>
+    <string name="post_unsave">Togli dai salvati</string>
+    <string name="post_navigate">Naviga questo percorso</string>
     <string name="post_share_text">%1$s su TrackMate\n%2$s</string>
     <string name="post_view">Vedi il post</string>
     <string name="post_unavailable">Questo post non è più disponibile</string>
